@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa de regalos · Diana & Frederik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf7f2;
+    --card: #ffffff;
+    --ink: #2f2a26;
+    --muted: #7a6f66;
+    --accent: #b5543c;      /* terracotta */
+    --accent-dark: #8f3f2b;
+    --rosa: #d94f8a;        /* rosa mexicano */
+    --line: #eadfd3;
+    --ok: #4b7f52;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Lato, system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+  .papel { height: 18px; background:
+      radial-gradient(circle at 10px 0, transparent 9px, var(--rosa) 10px) 0 0/20px 18px repeat-x; opacity: .85; }
+  header { text-align: center; padding: 48px 20px 24px; }
+  header .names { font-family: "Cormorant Garamond", serif; font-size: clamp(2.4rem, 7vw, 4rem); margin: 0; font-weight: 600; }
+  header .date { letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-size: .85rem; }
+  .intro { max-width: 640px; margin: 0 auto; padding: 0 20px 24px; text-align: center; }
+  .intro p { margin: .6em 0; }
+  .steps { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; max-width: 760px; margin: 8px auto 32px; padding: 0 20px; }
+  .step { flex: 1 1 200px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: .92rem; }
+  .step b { color: var(--accent); font-family: "Cormorant Garamond", serif; font-size: 1.4rem; display: block; }
+  main { max-width: 1080px; margin: 0 auto; padding: 0 20px 60px; }
+  h2 { font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 600; margin: 32px 0 4px; }
+  .cat-desc { color: var(--muted); margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .item .pic { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 64px; background: #f4ebe1; }
+  .item .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .item .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .item h3 { margin: 0; font-size: 1.05rem; }
+  .item .desc { color: var(--muted); font-size: .9rem; margin: 0; flex: 1; }
+  .item .price { font-weight: 700; }
+  .item .price small { font-weight: 400; color: var(--muted); }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--ok); }
+  .progress { font-size: .8rem; color: var(--muted); }
+  button { font: inherit; cursor: pointer; border: 0; border-radius: 999px; padding: 10px 18px; background: var(--accent); color: #fff; font-weight: 700; }
+  button:hover { background: var(--accent-dark); }
+  button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  button:disabled { background: var(--line); color: var(--muted); cursor: default; }
+  .done-label { text-align: center; color: var(--ok); font-weight: 700; padding: 10px 0; }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 20px 40px; }
+
+  /* dialog */
+  dialog { border: 0; border-radius: 16px; padding: 0; width: min(520px, 94vw); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  dialog::backdrop { background: rgba(47,42,38,.45); }
+  .dlg { padding: 24px; }
+  .dlg h3 { font-family: "Cormorant Garamond", serif; font-size: 1.7rem; margin: 0 0 4px; }
+  label { display: block; font-size: .9rem; font-weight: 700; margin: 14px 0 4px; }
+  input, textarea, select { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  textarea { min-height: 70px; resize: vertical; }
+  .methods { display: grid; gap: 8px; }
+  .methods label { font-weight: 400; margin: 0; display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+  .methods input { width: auto; }
+  .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; flex-wrap: wrap; }
+  .total { margin-top: 14px; font-size: 1.05rem; }
+  .paybox { background: #f7f0e8; border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
+  .paybox dl { margin: 0; display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; }
+  .paybox dt { color: var(--muted); font-size: .85rem; }
+  .paybox dd { margin: 0; font-weight: 700; word-break: break-all; }
+  .copy { padding: 4px 10px; font-size: .8rem; }
+  .note { font-size: .85rem; color: var(--muted); }
+  .error { color: #a12b2b; font-size: .9rem; }
+  .demo { background: #fff3cd; color: #6b5300; text-align: center; font-size: .85rem; padding: 6px; }
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden>Modo de prueba: los regalos solo se guardan en este navegador.</div>
+<div class="papel"></div>
+
+<header>
+  <div class="date">22 de mayo de 2027 · Morelia</div>
+  <h1 class="names">Diana &amp; Frederik</h1>
+</header>
+
+<section class="intro">
+  <p>¡Gracias por acompañarnos! Después de la boda volvemos a vivir en Alemania y no podremos llevarnos regalos en la maleta.</p>
+  <p>Por eso armamos esta mesa de regalos: tú eliges un regalo, nos envías su valor y nosotros lo compramos en Alemania. Te mandaremos una foto con tu regalo en nuestro hogar. 📸</p>
+</section>
+
+<div class="steps">
+  <div class="step"><b>1</b>Elige un regalo de la lista.</div>
+  <div class="step"><b>2</b>Envía el monto por transferencia, PayPal u OXXO.</div>
+  <div class="step"><b>3</b>Lo compramos en Alemania y te enviamos una foto.</div>
+</div>
+
+<main id="catalog"></main>
+
+<footer>
+  <p>¿Preguntas? Escríbenos por WhatsApp. ¡Nos vemos en Morelia! 💛</p>
+</footer>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script>
+// ============================================================
+// CONFIG: everything the couple needs to edit lives here
+// ============================================================
+const CONFIG = {
+  // URL of the deployed Google Apps Script web app (see apps-script.gs).
+  // Leave empty for demo mode (gifts are stored in the browser only).
+  apiUrl: "",
+
+  currency: "MXN",
+
+  payment: {
+    spei: {
+      label: "Transferencia SPEI",
+      holder: "NOMBRE DEL TITULAR",
+      bank: "BANCO",
+      clabe: "000000000000000000",
+    },
+    oxxo: {
+      label: "Depósito en OXXO",
+      holder: "NOMBRE DEL TITULAR",
+      card: "0000 0000 0000 0000",
+    },
+    paypal: {
+      label: "PayPal",
+      link: "https://paypal.me/USUARIO",
+    },
+  },
+
+  // parts > 1: a big gift that several guests can give together, each one part
+  categories: [
+    {
+      title: "Para nuestro hogar en Alemania",
+      desc: "Cosas que nos ayudarán a armar nuestra casa.",
+      items: [
+        { id: "cafetera", emoji: "☕", name: "Cafetera", desc: "Para empezar cada mañana juntos.", price: 2500, parts: 1 },
+        { id: "vajilla", emoji: "🍽️", name: "Vajilla para 8 personas", desc: "Para invitar a la familia a cenar.", price: 3000, parts: 1 },
+        { id: "sartenes", emoji: "🍳", name: "Juego de sartenes", desc: "Para cocinar chilaquiles en Alemania.", price: 2200, parts: 1 },
+        { id: "batidora", emoji: "🎂", name: "Batidora de pie", desc: "Pasteles, pan y mucho más.", price: 6000, parts: 3 },
+        { id: "sabanas", emoji: "🛏️", name: "Sábanas y edredón", desc: "Para el invierno alemán.", price: 1800, parts: 1 },
+        { id: "sofa", emoji: "🛋️", name: "Sofá", desc: "Un regalo grande entre varios.", price: 20000, parts: 10 },
+      ],
+    },
+    {
+      title: "Luna de miel en Costa Rica",
+      desc: "Experiencias para nuestro viaje justo después de la boda.",
+      items: [
+        { id: "cena-playa", emoji: "🌅", name: "Cena en la playa", desc: "Una cena romántica frente al mar.", price: 1500, parts: 2 },
+        { id: "tour-selva", emoji: "🦥", name: "Tour por la selva", desc: "Perezosos, tucanes y cascadas.", price: 2400, parts: 2 },
+        { id: "noche-lodge", emoji: "🌴", name: "Una noche en un lodge", desc: "Dormir en medio de la selva.", price: 4000, parts: 4 },
+        { id: "spa", emoji: "💆", name: "Día de spa", desc: "Para descansar después de la fiesta.", price: 2000, parts: 2 },
+      ],
+    },
+  ],
+};
+// ============================================================
+
+const fmt = n => "$" + n.toLocaleString("es-MX") + " " + CONFIG.currency;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const allItems = CONFIG.categories.flatMap(c => c.items);
+let taken = {};  // itemId -> parts already given
+
+async function loadTaken() {
+  if (!CONFIG.apiUrl) {
+    document.getElementById("demo").hidden = false;
+    taken = JSON.parse(localStorage.getItem("mesa-taken") || "{}");
+    return;
+  }
+  try {
+    const res = await fetch(CONFIG.apiUrl);
+    taken = (await res.json()).taken || {};
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+async function saveGift(gift) {
+  if (!CONFIG.apiUrl) {
+    taken[gift.itemId] = (taken[gift.itemId] || 0) + gift.parts;
+    localStorage.setItem("mesa-taken", JSON.stringify(taken));
+    return { ok: true };
+  }
+  // text/plain avoids the CORS preflight that Apps Script cannot answer
+  const res = await fetch(CONFIG.apiUrl, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(gift) });
+  const data = await res.json();
+  if (data.taken) taken = data.taken;
+  return data;
+}
+
+function render() {
+  const main = document.getElementById("catalog");
+  main.innerHTML = "";
+  for (const cat of CONFIG.categories) {
+    const sec = document.createElement("section");
+    sec.innerHTML = `<h2>${cat.title}</h2><p class="cat-desc">${cat.desc}</p><div class="grid"></div>`;
+    const grid = sec.querySelector(".grid");
+    for (const it of cat.items) {
+      const done = taken[it.id] || 0;
+      const left = it.parts - done;
+      const partPrice = Math.round(it.price / it.parts);
+      const card = document.createElement("article");
+      card.className = "item";
+      card.innerHTML = `
+        <div class="pic">${it.image ? `<img src="${it.image}" alt="">` : it.emoji}</div>
+        <div class="body">
+          <h3>${it.name}</h3>
+          <p class="desc">${it.desc}</p>
+          <div class="price">${it.parts > 1 ? `${fmt(partPrice)} <small>por parte · total ${fmt(it.price)}</small>` : fmt(it.price)}</div>
+          ${it.parts > 1 ? `<div class="bar"><span style="width:${100 * done / it.parts}%"></span></div>
+            <div class="progress">${done} de ${it.parts} partes regaladas</div>` : ""}
+          ${left > 0 ? `<button data-id="${it.id}">Regalar</button>` : `<div class="done-label">¡Ya fue regalado! Gracias 💛</div>`}
+        </div>`;
+      grid.appendChild(card);
+    }
+    main.appendChild(sec);
+  }
+  main.querySelectorAll("button[data-id]").forEach(b => b.onclick = () => openGift(b.dataset.id));
+}
+
+const dlg = document.getElementById("dlg");
+const body = document.getElementById("dlgBody");
+
+function openGift(id) {
+  const it = allItems.find(i => i.id === id);
+  const left = it.parts - (taken[id] || 0);
+  const partPrice = Math.round(it.price / it.parts);
+  const methods = Object.entries(CONFIG.payment);
+  body.innerHTML = `
+    <h3>${it.emoji} ${it.name}</h3>
+    <p class="note">${it.desc}</p>
+    <form id="f">
+      ${it.parts > 1 ? `<label for="parts">¿Cuántas partes quieres regalar? (quedan ${left})</label>
+        <select id="parts">${Array.from({ length: left }, (_, i) => `<option value="${i + 1}">${i + 1} × ${fmt(partPrice)}</option>`).join("")}</select>` : ""}
+      <label for="name">Tu nombre</label>
+      <input id="name" required placeholder="Ej. Tía Lupita y familia">
+      <label for="msg">Mensaje para los novios (opcional)</label>
+      <textarea id="msg"></textarea>
+      <label>Forma de pago</label>
+      <div class="methods">${methods.map(([k, m], i) => `<label><input type="radio" name="method" value="${k}" ${i ? "" : "checked"}> ${m.label}</label>`).join("")}</div>
+      <div class="total" id="total"></div>
+      <p class="error" id="err"></p>
+      <div class="row">
+        <button type="button" class="secondary" id="cancel">Cancelar</button>
+        <button type="submit">Continuar</button>
+      </div>
+    </form>`;
+  const partsEl = body.querySelector("#parts");
+  const total = () => (partsEl ? +partsEl.value : 1) * partPrice;
+  const showTotal = () => body.querySelector("#total").innerHTML = `Total: <b>${fmt(total())}</b>`;
+  showTotal();
+  partsEl && (partsEl.onchange = showTotal);
+  body.querySelector("#cancel").onclick = () => dlg.close();
+  body.querySelector("#f").onsubmit = async e => {
+    e.preventDefault();
+    const btn = e.submitter; btn.disabled = true; btn.textContent = "Guardando…";
+    const gift = {
+      itemId: it.id, itemName: it.name, maxParts: it.parts,
+      parts: partsEl ? +partsEl.value : 1, amount: total(),
+      name: body.querySelector("#name").value.trim(),
+      message: body.querySelector("#msg").value.trim(),
+      method: body.querySelector("input[name=method]:checked").value,
+    };
+    try {
+      const r = await saveGift(gift);
+      if (!r.ok) throw new Error(r.error || "error");
+      showPayment(gift);
+      render();
+    } catch (err) {
+      body.querySelector("#err").textContent = "Lo sentimos, ese regalo acaba de ser elegido por alguien más o hubo un error. Recarga la página e inténtalo de nuevo.";
+      btn.disabled = false; btn.textContent = "Continuar";
+    }
+  };
+  dlg.showModal();
+}
+
+function showPayment(g) {
+  const m = CONFIG.payment[g.method];
+  const ref = `Regalo ${g.itemName} - ${g.name}`.slice(0, 40);
+  const row = (k, v) => `<dt>${k}</dt><dd>${esc(v)}</dd><button type="button" class="copy secondary" data-copy="${esc(v)}">Copiar</button>`;
+  let details = "";
+  if (g.method === "spei") details = `<dl>${row("Titular", m.holder)}${row("Banco", m.bank)}${row("CLABE", m.clabe)}${row("Monto", g.amount)}${row("Concepto", ref)}</dl>`;
+  if (g.method === "oxxo") details = `<dl>${row("Titular", m.holder)}${row("Tarjeta", m.card)}${row("Monto", g.amount)}</dl><p class="note">Di en caja que es un depósito a tarjeta. Guarda tu ticket.</p>`;
+  if (g.method === "paypal") details = `<p>Envía <b>${fmt(g.amount)}</b> por PayPal:</p><p><a href="${m.link}/${g.amount}MXN" target="_blank" rel="noopener"><button type="button">Abrir PayPal</button></a></p>`;
+  body.innerHTML = `
+    <h3>¡Muchas gracias, ${esc(g.name)}! 💛</h3>
+    <p>Apartamos <b>${g.itemName}</b> para ti. Solo falta enviar <b>${fmt(g.amount)}</b>:</p>
+    <div class="paybox">${details}</div>
+    <p class="note">Cuando lo compremos en Alemania te mandaremos una foto. Puedes tomar captura de esta pantalla.</p>
+    <div class="row"><button type="button" id="close">Listo</button></div>`;
+  body.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => {
+    navigator.clipboard.writeText(b.dataset.copy); b.textContent = "¡Copiado!";
+  });
+  body.querySelector("#close").onclick = () => dlg.close();
+}
+
+loadTaken().then(render);
+</script>
+</body>
+</html>
